@@ -99,6 +99,20 @@
   margin-top: var(--space-2);
 }
 
+/* Una descarga con su nota debajo, para las páginas que publican dos variantes
+   del mismo release. Las columnas van dentro de .heroActions, que ya envuelve
+   en pantallas angostas: ahí las dos descargas quedan una sobre la otra. */
+.downloadChoice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.finalCta .downloadChoice {
+  align-items: center;
+}
+
 .downloadButton {
   display: inline-block;
   padding: 0.8rem 1.6rem;

@@ -20,6 +20,15 @@ export const TELEGRAM_PRO_ZIP_NAME = `TelegramProSend-${TELEGRAM_PRO_VERSION}.zi
 export const SMS_PRO_VERSION = '3.0.6';
 export const SMS_PRO_ZIP_NAME = `SmsProSend-${SMS_PRO_VERSION}.zip`;
 
+// Variante BESTPC: la misma extensión y el mismo puente Bluetooth, con el
+// lector de Excel ajustado al formato de 3 columnas (TELEFONO, NOMBRE CLIENTE,
+// VALOR EN MORA) y el 0 inicial del celular ecuatoriano completado al importar.
+// Comparte número de versión con la variante base porque es el mismo release de
+// la extensión: lo que cambia es el formato de la campaña, no el producto. Va
+// como segunda descarga en /productos/smsprosend/ y no como tarjeta propia en
+// el home: quien no usa ese formato no tiene por qué elegir entre dos zips.
+export const SMS_PRO_BESTPC_ZIP_NAME = `SmsProSend-BESTPC-${SMS_PRO_VERSION}.zip`;
+
 // WhatsAppProSend debuta con el mismo criterio: el zip versionado evita que
 // Cloudflare entregue una versión vieja desde su caché de /files/*.
 export const WHATSAPP_PRO_VERSION = '1.2.2';

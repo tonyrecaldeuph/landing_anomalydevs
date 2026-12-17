@@ -48,6 +48,11 @@ export interface ProductPageContent {
   tagline: string;
   summary: string;
   download: { href: string; label: string; note: string };
+  // Segunda descarga opcional, para productos que publican una variante del
+  // mismo release (por ejemplo SMS_RCS_PRO BESTPC, con otro formato de Excel).
+  // Sin ella la página muestra el botón y su nota en una sola línea, como
+  // siempre; con ella las dos descargas se apilan en columnas.
+  downloadAlt?: { href: string; label: string; note: string };
   access: ProductAccess;
   features: ProductFeature[];
   requirements: string[];
