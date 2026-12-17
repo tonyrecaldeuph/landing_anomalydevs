@@ -1,5 +1,5 @@
 import type { ProductPageContent } from './telegramProSend';
-import { projects, SMS_PRO_VERSION, SMS_PRO_ZIP_NAME } from '../projects';
+import { projects, SMS_PRO_BESTPC_ZIP_NAME, SMS_PRO_VERSION, SMS_PRO_ZIP_NAME } from '../projects';
 import contactosImage from '../../assets/products/sms-pro-send/01-contactos.png';
 import mensajeImage from '../../assets/products/sms-pro-send/02-mensaje.png';
 import opcionesImage from '../../assets/products/sms-pro-send/03-opciones.png';
@@ -28,6 +28,11 @@ export const smsProSendPage: ProductPageContent = {
     'reportes exportables. La campaña sigue en segundo plano: puedes minimizar la ventana ' +
     'o cerrar el panel, solo deja la pestaña de Google Messages abierta.',
   download: resolveDownload(),
+  downloadAlt: {
+    href: `/files/${SMS_PRO_BESTPC_ZIP_NAME}`,
+    label: 'Descargar BESTPC',
+    note: `v${SMS_PRO_VERSION} BESTPC · Requiere licencia`,
+  },
   features: [
     {
       title: 'SMS y RCS en un solo canal',
@@ -152,6 +157,15 @@ export const smsProSendPage: ProductPageContent = {
       question: '«Muchos errores de envío»',
       answer:
         'Revisa tu conexión, evita cerrar la pestaña de Google Messages, verifica que el teléfono sigue vinculado y aumenta el tiempo entre envíos.',
+    },
+    {
+      question: '¿Cuál descargo, la normal o la BESTPC?',
+      answer:
+        'Las dos son la misma versión 3.0.6, con el mismo envío y el mismo puente Bluetooth; ' +
+        'solo cambia el formato del Excel de campaña. Descarga BESTPC si tu archivo trae tres ' +
+        'columnas (TELEFONO, NOMBRE CLIENTE, VALOR EN MORA) y los celulares vienen con 9 dígitos. ' +
+        'Para el formato base de la telco (Nº CONTRATO, CÉDULA, MODELO, DIAS IMPAGO, TELEFONO 1), ' +
+        'descarga la normal. Instala solo una de las dos.',
     },
     {
       question: '«No encuentro la carpeta tras instalar»',

@@ -38,6 +38,54 @@ interface ProductPageProps {
   content: ProductPageContent;
 }
 
+/**
+ * Botones de descarga con su nota de licencia. Va en el hero y en el cierre,
+ * que mostraban el mismo bloque duplicado.
+ *
+ * Cuando el producto publica una segunda variante del release (downloadAlt),
+ * cada descarga se apila con su propia nota debajo: con las dos notas en la
+ * misma línea no se sabía cuál correspondía a cuál botón. Sin variante se
+ * mantiene el botón y la nota en una sola línea, como en el resto de las
+ * páginas de producto.
+ */
+function DownloadActions({ content }: ProductPageProps) {
+  const licenseCta = (
+    <a href={content.access.ctaHref} className={styles.licenseLink}>
+      {content.access.ctaLabel} →
+    </a>
+  );
+
+  if (!content.downloadAlt) {
+    return (
+      <div className={styles.heroActions}>
+        <a href={content.download.href} download className={styles.downloadButton}>
+          {content.download.label} <span aria-hidden="true">↓</span>
+        </a>
+        <p className={styles.licenseNote}>
+          {content.download.note} ·{' '}
+          {licenseCta}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.heroActions}>
+      {[content.download, content.downloadAlt].map((download) => (
+        <div key={download.href} className={styles.downloadChoice}>
+          <a href={download.href} download className={styles.downloadButton}>
+            {download.label} <span aria-hidden="true">↓</span>
+          </a>
+          <p className={styles.licenseNote}>
+            {download.note} ·{' '}
+            {licenseCta}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ProductPage({ content }: ProductPageProps) {
   return (
     <>
@@ -61,17 +109,7 @@ export function ProductPage({ content }: ProductPageProps) {
           <h1 id="product-title">{content.name}</h1>
           <p className={styles.tagline}>{content.tagline}</p>
           <p className={styles.summary}>{content.summary}</p>
-          <div className={styles.heroActions}>
-            <a href={content.download.href} download className={styles.downloadButton}>
-              {content.download.label} <span aria-hidden="true">↓</span>
-            </a>
-            <p className={styles.licenseNote}>
-              {content.download.note} ·{' '}
-              <a href={content.access.ctaHref} className={styles.licenseLink}>
-                {content.access.ctaLabel} →
-              </a>
-            </p>
-          </div>
+          <DownloadActions content={content} />
         </section>
 
         <section aria-labelledby="que-es">
@@ -185,17 +223,7 @@ export function ProductPage({ content }: ProductPageProps) {
 
         <section aria-labelledby="cta-final" className={styles.finalCta}>
           <h2 id="cta-final">Descarga {content.name}</h2>
-          <div className={styles.heroActions}>
-            <a href={content.download.href} download className={styles.downloadButton}>
-              {content.download.label} <span aria-hidden="true">↓</span>
-            </a>
-            <p className={styles.licenseNote}>
-              {content.download.note} ·{' '}
-              <a href={content.access.ctaHref} className={styles.licenseLink}>
-                {content.access.ctaLabel} →
-              </a>
-            </p>
-          </div>
+          <DownloadActions content={content} />
           <p className={styles.support}>
             Soporte:{' '}
             <a href={`mailto:${content.supportEmail}`}>{content.supportEmail}</a>

@@ -20,10 +20,28 @@ export const TELEGRAM_PRO_ZIP_NAME = `TelegramProSend-${TELEGRAM_PRO_VERSION}.zi
 export const SMS_PRO_VERSION = '3.0.6';
 export const SMS_PRO_ZIP_NAME = `SmsProSend-${SMS_PRO_VERSION}.zip`;
 
+// Variante BESTPC: la misma extensión y el mismo puente Bluetooth, con el
+// lector de Excel ajustado al formato de 3 columnas (TELEFONO, NOMBRE CLIENTE,
+// VALOR EN MORA) y el 0 inicial del celular ecuatoriano completado al importar.
+// Comparte número de versión con la variante base porque es el mismo release de
+// la extensión: lo que cambia es el formato de la campaña, no el producto. Va
+// como segunda descarga en /productos/smsprosend/ y no como tarjeta propia en
+// el home: quien no usa ese formato no tiene por qué elegir entre dos zips.
+export const SMS_PRO_BESTPC_ZIP_NAME = `SmsProSend-BESTPC-${SMS_PRO_VERSION}.zip`;
+
 // WhatsAppProSend debuta con el mismo criterio: el zip versionado evita que
 // Cloudflare entregue una versión vieja desde su caché de /files/*.
-export const WHATSAPP_PRO_VERSION = '1.2.2';
+export const WHATSAPP_PRO_VERSION = '1.3.0';
 export const WHATSAPP_PRO_ZIP_NAME = `WhatsAppProSend-${WHATSAPP_PRO_VERSION}.zip`;
+
+// Variante BESTPC, igual que en SMS: la misma extensión y el mismo envío, con
+// el lector de Excel ajustado al formato de 3 columnas (TELEFONO,
+// NOMBRE CLIENTE, VALOR EN MORA) del aplicativo de SMS y RCS que esa empresa ya
+// usa. Comparte número de versión con la variante base porque es el mismo
+// release: lo que cambia es el formato de la campaña, no el producto. Va como
+// segunda descarga en /productos/whatsappprosend/ y no como tarjeta propia en el
+// home: quien no usa ese formato no tiene por qué elegir entre dos zips.
+export const WHATSAPP_PRO_BESTPC_ZIP_NAME = `WhatsAppProSend-BESTPC-${WHATSAPP_PRO_VERSION}.zip`;
 
 // Versión publicada de Terminal Marketing (CRM Marketing Uphone). El instalador
 // pesa ~196 MB y no cabe en git: se descarga del mismo servidor que alimenta el
@@ -101,9 +119,9 @@ export const projects: Project[] = [
   {
     id: 'whatsapp-pro-send',
     title: 'WhatsAppProSend',
-    tags: ['Chrome Extension', 'JavaScript', 'WhatsApp', 'ADB'],
+    tags: ['Chrome Extension', 'JavaScript', 'WhatsApp', 'WhatsApp Web'],
     description:
-      'Extensión de Chrome para campañas por la app nativa de WhatsApp en celulares Android conectados por USB: contactos desde Excel, varias cuentas por teléfono, cuota diaria, detección de números sin WhatsApp, historial y reportes exportables.',
+      'Extensión de Chrome para campañas por WhatsApp desde tu propia sesión de WhatsApp Web, sin celulares ni cable: contactos desde Excel, cuota diaria con arranque gradual, espera entre envíos, ventana horaria, detección de números sin WhatsApp, historial y reportes exportables.',
     image: whatsappProSendImage,
     download: { href: `/files/${WHATSAPP_PRO_ZIP_NAME}`, label: 'Descargar', note: `v${WHATSAPP_PRO_VERSION} · Requiere licencia` },
     caseHref: '/productos/whatsappprosend/',
