@@ -85,16 +85,50 @@ describe('content modules', () => {
     ]) {
       expect(smsZip.includes(entrada), `el zip de SMS PRO debe traer ${entrada}`).toBe(true);
     }
+    // La variante BESTPC es el mismo release con otro formato de Excel: va por
+    // la página de producto, no como tarjeta del home, y tiene que existir en
+    // disco o la segunda descarga sería un 404.
+    // @ts-expect-error: process solo existe en el runtime de Vitest/Node
+    const smsBestpcZipPath = join(process.cwd(), 'public', 'files', 'SmsProSend-BESTPC-3.0.6.zip');
+    expect(existsSync(smsBestpcZipPath)).toBe(true);
+    const smsBestpcZip = readFileSync(smsBestpcZipPath);
+    expect(smsBestpcZip.subarray(0, 2).toString('utf8')).toBe('PK');
+    expect(statSync(smsBestpcZipPath).size).toBeGreaterThan(500_000);
+    // El puente Bluetooth viaja igual que en la variante base: BESTPC cambia el
+    // lector de Excel, no la forma de conectar el celular.
+    for (const entrada of [
+      'agregar-celular-bluetooth.bat',
+      'bluetooth/PuenteBluetooth-Setup.exe',
+      'bluetooth/app/puente-adb.apk',
+      'bluetooth/app/PuenteBluetooth-Lanzador.exe',
+    ]) {
+      expect(
+        smsBestpcZip.includes(entrada),
+        `el zip BESTPC de SMS PRO debe traer ${entrada}`,
+      ).toBe(true);
+    }
+    // Ojo al empaquetar: PuenteBluetooth-Lanzador.exe llegó una vez como
+    // puntero de Git LFS de 130 bytes en vez del binario de 33 KB, desde una
+    // copia del dist sin `git lfs pull`. Estas afirmaciones miran la ruta, no
+    // el contenido, y un puntero ocupa la misma ruta: el dist del puente se
+    // revisa en el empaquetador, no acá.
     const whatsapp = projects.find((p) => p.id === 'whatsapp-pro-send');
-    expect(whatsapp?.download?.href).toBe('/files/WhatsAppProSend-1.2.2.zip');
+    expect(whatsapp?.download?.href).toBe('/files/WhatsAppProSend-1.3.0.zip');
     expect(whatsapp?.caseHref).toBe('/productos/whatsappprosend/');
     // @ts-expect-error: process solo existe en el runtime de Vitest/Node
-    const whatsappZipPath = join(process.cwd(), 'public', 'files', 'WhatsAppProSend-1.2.2.zip');
+    const whatsappZipPath = join(process.cwd(), 'public', 'files', 'WhatsAppProSend-1.3.0.zip');
     expect(existsSync(whatsappZipPath)).toBe(true);
     expect(readFileSync(whatsappZipPath).subarray(0, 2).toString('utf8')).toBe('PK');
-    // Este zip incluye el puente y el launcher nativo: el recorte solo-extensión
-    // pesaba ~415 KB y no servía para instalar desde cero.
+    // El zip trae wa-js vendorizado (~1,9 MB sin comprimir) ademas de la
+    // extension: un recorte que no lo incluya no puede enviar nada.
     expect(statSync(whatsappZipPath).size).toBeGreaterThan(450_000);
+    // La variante BESTPC es el mismo release con otro formato de Excel: va por
+    // la pagina de producto, no como tarjeta del home, y tiene que existir en
+    // disco o la segunda descarga seria un 404.
+    // @ts-expect-error: process solo existe en el runtime de Vitest/Node
+    const whatsappBestpcZipPath = join(process.cwd(), 'public', 'files', 'WhatsAppProSend-BESTPC-1.3.0.zip');
+    expect(existsSync(whatsappBestpcZipPath)).toBe(true);
+    expect(readFileSync(whatsappBestpcZipPath).subarray(0, 2).toString('utf8')).toBe('PK');
     const mailer = projects.find((p) => p.id === 'mailer-pro');
     expect(mailer?.download?.href).toBe('/files/MailerPro-3.3.2.zip');
     expect(mailer?.caseHref).toBe('/productos/mailerpro/');
