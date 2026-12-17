@@ -51,13 +51,33 @@ describe('ProductPage con contenido SMS', () => {
 
   it('ofrece la descarga SMS en el hero y en el cierre con CTA dinámica', () => {
     render(<ProductPage content={smsProSendPage} />);
-    const downloads = screen.getAllByRole('link', { name: /Descargar/ });
+    // El botón BESTPC también dice "Descargar": se filtra por el nombre exacto
+    // para no afirmar el href del zip base sobre el de la variante.
+    const downloads = screen.getAllByRole('link', { name: 'Descargar' });
     expect(downloads.length).toBeGreaterThanOrEqual(2);
     downloads.forEach((link) => {
       expect(link).toHaveAttribute('href', '/files/SmsProSend-3.0.6.zip');
       expect(link).toHaveAttribute('download');
     });
     expect(screen.getByRole('heading', { name: 'Descarga SMS_RCS_PRO' })).toBeInTheDocument();
+  });
+
+  it('ofrece la variante BESTPC como segunda descarga en el hero y en el cierre', () => {
+    render(<ProductPage content={smsProSendPage} />);
+    const bestpc = screen.getAllByRole('link', { name: 'Descargar BESTPC' });
+    expect(bestpc.length).toBeGreaterThanOrEqual(2);
+    bestpc.forEach((link) => {
+      expect(link).toHaveAttribute('href', '/files/SmsProSend-BESTPC-3.0.6.zip');
+      expect(link).toHaveAttribute('download');
+    });
+    expect(screen.getAllByText(/v3\.0\.6 BESTPC/).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('explica en el FAQ cuál de las dos descargas corresponde', () => {
+    render(<ProductPage content={smsProSendPage} />);
+    expect(
+      screen.getByText('¿Cuál descargo, la normal o la BESTPC?'),
+    ).toBeInTheDocument();
   });
 
   it('muestra la versión 3.0.6 junto a la descarga', () => {
