@@ -60,15 +60,15 @@ describe('whatsappProSendPage', () => {
   });
 
   it('reutiliza la descarga pública versionada de WhatsAppProSend', () => {
-    expect(whatsappProSendPage.download.href).toBe('/files/WhatsAppProSend-1.3.0.zip');
-    expect(whatsappProSendPage.download.note).toContain('v1.3.0');
+    expect(whatsappProSendPage.download.href).toBe('/files/WhatsAppProSend-1.3.1.zip');
+    expect(whatsappProSendPage.download.note).toContain('v1.3.1');
     expect(whatsappProSendPage.access.ctaHref).toBe('/#contacto');
   });
 
   it('publica la variante BESTPC como segunda descarga del mismo release', () => {
-    expect(whatsappProSendPage.downloadAlt?.href).toBe('/files/WhatsAppProSend-BESTPC-1.3.0.zip');
+    expect(whatsappProSendPage.downloadAlt?.href).toBe('/files/WhatsAppProSend-BESTPC-1.3.1.zip');
     expect(whatsappProSendPage.downloadAlt?.label).toBe('Descargar BESTPC');
-    expect(whatsappProSendPage.downloadAlt?.note).toContain('v1.3.0 BESTPC');
+    expect(whatsappProSendPage.downloadAlt?.note).toContain('v1.3.1 BESTPC');
     // La FAQ tiene que decir cuál descargar: las dos comparten id de extensión
     // y la segunda reemplaza a la primera en el mismo perfil de Chrome.
     const faq = whatsappProSendPage.faq.map((entry) => `${entry.question} ${entry.answer}`).join(' ');
@@ -78,7 +78,7 @@ describe('whatsappProSendPage', () => {
   });
 
   it('nombra el zip versionado en el primer paso de instalación', () => {
-    expect(whatsappProSendPage.installSteps[0]).toContain('WhatsAppProSend-1.3.0.zip');
+    expect(whatsappProSendPage.installSteps[0]).toContain('WhatsAppProSend-1.3.1.zip');
   });
 
   it('pide la sesión de WhatsApp Web enlazada y la pestaña abierta, no celulares por cable', () => {

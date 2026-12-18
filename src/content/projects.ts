@@ -31,7 +31,7 @@ export const SMS_PRO_BESTPC_ZIP_NAME = `SmsProSend-BESTPC-${SMS_PRO_VERSION}.zip
 
 // WhatsAppProSend debuta con el mismo criterio: el zip versionado evita que
 // Cloudflare entregue una versión vieja desde su caché de /files/*.
-export const WHATSAPP_PRO_VERSION = '1.3.0';
+export const WHATSAPP_PRO_VERSION = '1.3.1';
 export const WHATSAPP_PRO_ZIP_NAME = `WhatsAppProSend-${WHATSAPP_PRO_VERSION}.zip`;
 
 // Variante BESTPC, igual que en SMS: la misma extensión y el mismo envío, con
