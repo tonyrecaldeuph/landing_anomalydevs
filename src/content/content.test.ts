@@ -113,10 +113,10 @@ describe('content modules', () => {
     // el contenido, y un puntero ocupa la misma ruta: el dist del puente se
     // revisa en el empaquetador, no acá.
     const whatsapp = projects.find((p) => p.id === 'whatsapp-pro-send');
-    expect(whatsapp?.download?.href).toBe('/files/WhatsAppProSend-1.3.0.zip');
+    expect(whatsapp?.download?.href).toBe('/files/WhatsAppProSend-1.3.1.zip');
     expect(whatsapp?.caseHref).toBe('/productos/whatsappprosend/');
     // @ts-expect-error: process solo existe en el runtime de Vitest/Node
-    const whatsappZipPath = join(process.cwd(), 'public', 'files', 'WhatsAppProSend-1.3.0.zip');
+    const whatsappZipPath = join(process.cwd(), 'public', 'files', 'WhatsAppProSend-1.3.1.zip');
     expect(existsSync(whatsappZipPath)).toBe(true);
     expect(readFileSync(whatsappZipPath).subarray(0, 2).toString('utf8')).toBe('PK');
     // El zip trae wa-js vendorizado (~1,9 MB sin comprimir) ademas de la
@@ -126,7 +126,7 @@ describe('content modules', () => {
     // la pagina de producto, no como tarjeta del home, y tiene que existir en
     // disco o la segunda descarga seria un 404.
     // @ts-expect-error: process solo existe en el runtime de Vitest/Node
-    const whatsappBestpcZipPath = join(process.cwd(), 'public', 'files', 'WhatsAppProSend-BESTPC-1.3.0.zip');
+    const whatsappBestpcZipPath = join(process.cwd(), 'public', 'files', 'WhatsAppProSend-BESTPC-1.3.1.zip');
     expect(existsSync(whatsappBestpcZipPath)).toBe(true);
     expect(readFileSync(whatsappBestpcZipPath).subarray(0, 2).toString('utf8')).toBe('PK');
     const mailer = projects.find((p) => p.id === 'mailer-pro');

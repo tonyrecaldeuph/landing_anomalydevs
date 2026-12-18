@@ -53,7 +53,7 @@ describe('ProductPage con contenido WhatsApp', () => {
     const downloads = screen.getAllByRole('link', { name: 'Descargar' });
     expect(downloads.length).toBeGreaterThanOrEqual(2);
     downloads.forEach((link) => {
-      expect(link).toHaveAttribute('href', '/files/WhatsAppProSend-1.3.0.zip');
+      expect(link).toHaveAttribute('href', '/files/WhatsAppProSend-1.3.1.zip');
       expect(link).toHaveAttribute('download');
     });
     expect(screen.getByRole('heading', { name: 'Descarga WhatsAppProSend' })).toBeInTheDocument();
@@ -64,15 +64,15 @@ describe('ProductPage con contenido WhatsApp', () => {
     const bestpc = screen.getAllByRole('link', { name: 'Descargar BESTPC' });
     expect(bestpc.length).toBeGreaterThanOrEqual(2);
     bestpc.forEach((link) => {
-      expect(link).toHaveAttribute('href', '/files/WhatsAppProSend-BESTPC-1.3.0.zip');
+      expect(link).toHaveAttribute('href', '/files/WhatsAppProSend-BESTPC-1.3.1.zip');
       expect(link).toHaveAttribute('download');
     });
-    expect(screen.getAllByText(/v1\.3\.0 BESTPC/).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText(/v1\.3\.1 BESTPC/).length).toBeGreaterThanOrEqual(2);
   });
 
-  it('muestra la versión 1.3.0 junto a la descarga', () => {
+  it('muestra la versión 1.3.1 junto a la descarga', () => {
     render(<ProductPage content={whatsappProSendPage} />);
-    expect(screen.getAllByText(/v1\.3\.0/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/v1\.3\.1/).length).toBeGreaterThanOrEqual(1);
   });
 
   it('pinta los cinco resultados, incluidos Sin WhatsApp y Revisar', () => {
