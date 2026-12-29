@@ -146,7 +146,7 @@ describe('content modules', () => {
     const terminal = projects.find((p) => p.id === 'terminal-marketing');
     // El .exe pesa ~196 MB: no cabe en git, se sirve desde el mismo origen del auto-update.
     expect(terminal?.download?.href).toBe(
-      'https://crm.anomalydevs.qzz.io/updates/CRM%20Marketing%20Uphone%20Setup%203.0.9.exe',
+      'https://crm.anomalydevs.qzz.io/updates/CRM%20Marketing%20Uphone%20Setup%203.2.2.exe',
     );
     expect(terminal?.download?.note).toMatch(/Sin licencia/);
     expect(terminal?.download?.note).toMatch(/administrador/);

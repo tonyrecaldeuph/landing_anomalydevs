@@ -46,7 +46,7 @@ export const WHATSAPP_PRO_BESTPC_ZIP_NAME = `WhatsAppProSend-BESTPC-${WHATSAPP_P
 // Versión publicada de Terminal Marketing (CRM Marketing Uphone). El instalador
 // pesa ~196 MB y no cabe en git: se descarga del mismo servidor que alimenta el
 // auto-update, así la landing y la app instalada nunca divergen de versión.
-export const TERMINAL_MARKETING_VERSION = '3.0.9';
+export const TERMINAL_MARKETING_VERSION = '3.2.2';
 export const TERMINAL_MARKETING_INSTALLER_URL =
   'https://crm.anomalydevs.qzz.io/updates/' +
   encodeURIComponent(`CRM Marketing Uphone Setup ${TERMINAL_MARKETING_VERSION}.exe`);

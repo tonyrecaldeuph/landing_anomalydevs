@@ -18,8 +18,8 @@ describe('terminalMarketingPage', () => {
   });
 
   it('ofrece el instalador .exe de Windows con su versión y sin licencia', () => {
-    expect(terminalMarketingPage.download.href).toMatch(/Setup%203\.0\.9\.exe$/);
-    expect(terminalMarketingPage.download.note).toMatch(/v3\.0\.9 · Sin licencia/);
+    expect(terminalMarketingPage.download.href).toMatch(/Setup%203\.2\.2\.exe$/);
+    expect(terminalMarketingPage.download.note).toMatch(/v3\.2\.2 · Sin licencia/);
     expect(terminalMarketingPage.requirements.join(' ')).toMatch(/Windows 10\/11/);
   });
 
